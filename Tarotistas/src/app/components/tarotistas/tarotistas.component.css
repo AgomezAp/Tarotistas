@@ -1,4 +1,4 @@
-/* HERO SECTION */
+/* 🔥 HERO SECTION */
 .hero-section {
   background: linear-gradient(
     135deg,
@@ -113,7 +113,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  align-self: start;
 }
 
 .crystal-ball {
@@ -166,7 +165,7 @@
   }
 }
 
-/* ESTADÍSTICAS */
+/* 🔥 ESTADÍSTICAS */
 .stats-section {
   background: linear-gradient(135deg, #0f172a, #1a0d2e);
   padding: 4rem 2rem;
@@ -198,7 +197,7 @@
   opacity: 0.9;
 }
 
-/* SECCIÓN INTRO */
+/* 🔥 SECCIÓN INTRO */
 .intro {
   text-align: center;
   padding: 4rem 2rem;
@@ -229,7 +228,7 @@
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
 }
 
-/* SECCIÓN DE CARTAS DE TAROTISTAS */
+/* 🔥 SECCIÓN DE CARTAS DE TAROTISTAS */
 .tarotistas-wrapper {
   background: linear-gradient(180deg, #0f172a 0%, #1a0d2e 100%);
   padding: 4rem 0;
@@ -266,30 +265,15 @@
 .card {
   min-width: 280px;
   max-width: 280px;
-  height: 450px; /* 🔥 Aumentado de 400px a 450px */
+  height: 450px;
   perspective: 1200px;
   cursor: pointer;
   flex-shrink: 0;
   animation: cardAppear 0.6s ease-out forwards;
 }
 
-.card:nth-child(1) {
-  animation-delay: 0.1s;
-}
-.card:nth-child(2) {
-  animation-delay: 0.2s;
-}
-.card:nth-child(3) {
-  animation-delay: 0.3s;
-}
-.card:nth-child(4) {
-  animation-delay: 0.4s;
-}
-.card:nth-child(5) {
-  animation-delay: 0.5s;
-}
-.card:nth-child(6) {
-  animation-delay: 0.6s;
+.card:nth-child(n) {
+  animation-delay: calc(0.1s * var(--nth));
 }
 
 @keyframes cardAppear {
@@ -330,12 +314,26 @@
   background: url("/card-back.png") center/cover no-repeat;
   background-color: #722f37;
 }
+
+.card-front {
+  background: linear-gradient(145deg, #16213e, #1a0d2e);
+  color: #f4e4bc;
+  text-align: center;
+  transform: rotateY(180deg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 3px solid #d4af37;
+  box-sizing: border-box;
+}
+
 .card-front .foto {
   width: 160px;
   height: 160px;
   border-radius: 50%;
   object-fit: cover;
-  margin: 0 auto 15px auto; /* Centrar horizontalmente y agregar margen inferior */
+  margin: 0 auto 15px auto;
   display: block;
   border: 3px solid #d4af37;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
@@ -345,22 +343,10 @@
 .card-front .foto:hover {
   transform: scale(1.05);
 }
-.card-front {
-  background: linear-gradient(145deg, #16213e, #1a0d2e);
-  color: #f4e4bc;
-  text-align: center;
-  transform: rotateY(180deg);
-  padding: 1.5rem; /* 🔥 Aumentado de 1.5rem */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between; /* 🔥 Distribuir el contenido */
-  border: 3px solid #d4af37;
-  box-sizing: border-box;
-}
 
 .card-front h3 {
   color: #d4af37;
-  font-size: 1.4rem; /* 🔥 Aumentado ligeramente */
+  font-size: 1.4rem;
   margin: 0.5rem 0;
   font-weight: bold;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
@@ -377,17 +363,7 @@
 .card-front strong {
   color: #d4af37;
 }
-.card-front .card-top-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-grow: 1;
-  justify-content: flex-start;
-}
-.card-front .card-bottom-content {
-  margin-top: auto;
-  padding-top: 1rem;
-}
+
 .card-front.opinion {
   background: linear-gradient(145deg, #722f37, #8b1538);
   color: #f4e4bc;
@@ -406,14 +382,26 @@
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
 }
 
-.foto {
-  width: 100%;
-  height: 180px;
-  border-radius: 12px;
-  margin-bottom: 1rem;
-  object-fit: cover;
-  border: 2px solid #d4af37;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+.opinion-rating {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.opinion-text {
+  font-style: italic;
+  color: #ffe200;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.opinion-meta {
+  font-size: 0.85em;
+  color: #888;
+  text-align: center;
+}
+
+.opinion-meta small {
+  opacity: 0.8;
 }
 
 .pagar-btn {
@@ -463,7 +451,7 @@
   left: 100%;
 }
 
-/* TESTIMONIOS */
+/* 🔥 TESTIMONIOS */
 .testimonials-section {
   background: linear-gradient(135deg, #16213e, #1a0d2e);
   padding: 6rem 2rem;
@@ -600,7 +588,7 @@
   transform: scale(1.2);
 }
 
-/* BLOG SECTION */
+/* 🔥 BLOG SECTION */
 .blog-section {
   background: linear-gradient(135deg, #f4e4bc, #f8f6f0);
   padding: 6rem 2rem;
@@ -682,15 +670,6 @@
 
 .blog-image img[src]:not([src=""]) {
   opacity: 1;
-}
-
-.blog-image img[src*="Tirada"],
-.blog-image img[src*="Arcanos"],
-.blog-image img[src*="TarotLuna"] {
-  max-width: 90%;
-  max-height: 90%;
-  margin: auto;
-  border-radius: 8px;
 }
 
 .blog-card:hover .blog-image img {
@@ -802,7 +781,7 @@
   box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
 }
 
-/* SERVICIOS */
+/* 🔥 SERVICIOS */
 .services-section {
   background: linear-gradient(135deg, #1a0d2e, #16213e);
   padding: 4rem 2rem;
@@ -828,7 +807,6 @@
   opacity: 0.9;
 }
 
-/* 🔥 CAMBIO PRINCIPAL: De grid a flexbox para fila horizontal */
 .services-grid {
   display: flex;
   gap: 1.5rem;
@@ -852,10 +830,6 @@
   background: linear-gradient(90deg, #d4af37, #b8941f);
   border-radius: 10px;
   border: 2px solid rgba(26, 13, 46, 0.3);
-}
-
-.services-grid::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(90deg, #f4e4bc, #d4af37);
 }
 
 .service-card {
@@ -884,7 +858,7 @@
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: 40% center; /* 🔥 30% desde la izquierda, centrado verticalmente */
+  background-position: 40% center;
   background-repeat: no-repeat;
   z-index: 1;
   border-radius: 20px;
@@ -896,10 +870,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between; /* 🔥 Cambio de center a space-between */
+  justify-content: space-between;
   height: 100%;
   width: 100%;
-  padding: 1.2rem 1rem; /* 🔥 Reducido el padding significativamente */
+  padding: 1.2rem 1rem;
   background: none;
   border-radius: 20px;
   margin: 0;
@@ -907,42 +881,24 @@
   text-align: center;
 }
 
-.card-content span {
-  font-size: 1.2rem; /* 🔥 Reducido de 1.4rem a 1.2rem */
-  font-weight: 700;
-  color: #ffffff;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.6),
-    0 0 20px rgba(0, 0, 0, 0.4);
-  text-align: center;
-  line-height: 1.1; /* 🔥 Reducido line-height */
-  margin: 0;
-  -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.3);
-}
-
-.service-icon {
-  font-size: 2.5rem; /* 🔥 Reducido de 3rem a 2.5rem */
-  margin-bottom: 0.5rem; /* 🔥 Reducido margen */
-  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
-}
-
 .card-content h3 {
-  font-size: 1.3rem; /* 🔥 Reducido de 1.5rem a 1.3rem */
+  font-size: 1.3rem;
   font-weight: 700;
   color: #ffffff;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.8),
     0 0 20px rgba(0, 0, 0, 0.6);
   text-align: center;
-  line-height: 1.1; /* 🔥 Reducido line-height */
-  margin: 0 0 0.5rem 0; /* 🔥 Reducido margen inferior */
+  line-height: 1.1;
+  margin: 0 0 0.5rem 0;
   -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.5);
 }
 
 .card-content p {
-  font-size: 0.8rem; /* 🔥 Reducido de 0.9rem a 0.8rem */
+  font-size: 0.8rem;
   color: #ffffff;
   text-align: center;
-  line-height: 1.3; /* 🔥 Reducido line-height */
-  margin: 0 0 0.8rem 0; /* 🔥 Reducido margen */
+  line-height: 1.3;
+  margin: 0 0 0.8rem 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.8);
   -webkit-text-stroke: 0.3px rgba(0, 0, 0, 0.3);
   max-width: 100%;
@@ -951,24 +907,32 @@
 .card-content ul {
   list-style: none;
   padding: 0;
-  margin: 0 0 0.8rem 0; /* 🔥 Reducido margen */
+  margin: 0 0 0.8rem 0;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex-grow: 1; /* 🔥 Permitir que crezca para ocupar espacio disponible */
-  justify-content: center; /* 🔥 Centrar verticalmente */
+  flex-grow: 1;
+  justify-content: center;
 }
+
 .card-content li {
-  font-size: 0.75rem; /* 🔥 Reducido de 0.9rem a 0.75rem */
+  font-size: 0.75rem;
   color: #ffffff;
   text-align: center;
-  padding: 0.3rem 0; /* 🔥 Reducido padding */
+  padding: 0.3rem 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7);
   -webkit-text-stroke: 0.2px rgba(0, 0, 0, 0.3);
-  line-height: 1.2; /* 🔥 Reducido line-height */
+  line-height: 1.2;
   width: 90%;
   max-width: 280px;
+}
+
+.card-content li:before {
+  content: "✨ ";
+  color: #ffd700;
+  font-size: 0.75rem;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
 }
 
 .service-btn {
@@ -976,41 +940,30 @@
   color: #000000;
   text-decoration: none;
   border: none;
-  padding: 0.8rem 1rem; /* 🔥 Reducido padding */
-  border-radius: 20px; /* 🔥 Reducido border-radius */
+  padding: 0.8rem 1rem;
+  border-radius: 20px;
   font-weight: 800;
-  font-size: 0.8rem; /* 🔥 Reducido de 0.95rem a 0.8rem */
+  font-size: 0.8rem;
   cursor: pointer;
-  margin: 0; /* 🔥 Eliminado margin-left */
+  margin: 0;
   transition: all 0.3s ease;
   text-transform: uppercase;
-  letter-spacing: 0.3px; /* 🔥 Reducido letter-spacing */
-  box-shadow: 0 3px 10px rgba(255, 215, 0, 0.5), 0 0 15px rgba(255, 215, 0, 0.3); /* 🔥 Reducido shadow */
+  letter-spacing: 0.3px;
+  box-shadow: 0 3px 10px rgba(255, 215, 0, 0.5), 0 0 15px rgba(255, 215, 0, 0.3);
   display: inline-block;
   text-align: center;
   border: 2px solid rgba(0, 0, 0, 0.2);
   white-space: nowrap;
-  margin-top: 0; /* 🔥 Sin margen superior */
-  flex-shrink: 0; /* 🔥 Evitar que se reduzca */
+  flex-shrink: 0;
 }
 
 .service-btn:hover {
-  transform: translateY(-2px) scale(1.03); /* 🔥 Reducido el scale */
-  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6), 0 0 25px rgba(255, 215, 0, 0.4); /* 🔥 Reducido shadow */
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6), 0 0 25px rgba(255, 215, 0, 0.4);
   background: linear-gradient(135deg, #ffff00, #ffd700);
 }
 
-.card-content li:before {
-  content: "✨ ";
-  color: #ffd700;
-  font-size: 0.75rem; /* 🔥 Reducido tamaño del emoji */
-  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
-}
-.card-content li:last-child {
-  border-bottom: none;
-}
-
-/* MODALES */
+/* 🔥 MODALES */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -1023,30 +976,6 @@
   align-items: center;
   z-index: 1000;
   backdrop-filter: blur(2px);
-}
-
-.service-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    45deg,
-    transparent,
-    rgba(255, 255, 255, 0.05),
-    transparent
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 3;
-  pointer-events: none;
-  border-radius: 15px;
-}
-
-.service-card:hover::after {
-  opacity: 1;
 }
 
 .modal-overlay.payment-modal-overlay {
@@ -1224,157 +1153,7 @@
   background: #1565c0 !important;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .hero-content {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .hero-buttons {
-    justify-content: center;
-  }
-
-  .tarotistas-container {
-    padding: 0 1rem;
-    gap: 1.5rem;
-  }
-
-  .card {
-    min-width: 250px;
-    max-width: 250px;
-    height: 360px;
-  }
-
-  .blog-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .blog-card.featured {
-    grid-row: span 1;
-    grid-column: span 1;
-  }
-
-  .blog-image {
-    height: 180px;
-  }
-
-  .blog-card.featured .blog-image {
-    height: 220px;
-  }
-
-  .blog-content {
-    padding: 1.5rem;
-  }
-
-  .blog-content h3 {
-    font-size: 1.2rem;
-  }
-
-  .carousel-btn {
-    display: none;
-  }
-
-  .pagar-btn {
-    padding: 10px 16px;
-    font-size: 14px;
-  }
-
-  /* 🔥 Responsive para servicios */
-  .services-grid {
-    padding: 0 1rem;
-    gap: 1.5rem;
-  }
-
-  .service-card {
-    min-width: 280px;
-    max-width: 280px;
-    height: 480px;
-  }
-
-  .card-content {
-    padding: 1.5rem 1.2rem;
-  }
-
-  .card-content h3 {
-    font-size: 1.4rem;
-  }
-
-  .card-content p {
-    font-size: 0.85rem;
-  }
-
-  .card-content li {
-    font-size: 0.85rem;
-    width: 95%;
-  }
-
-  .service-btn {
-    font-size: 0.9rem;
-    padding: 1rem 1.5rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .modal {
-    min-width: 90%;
-    padding: 20px;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .modal-buttons {
-    flex-direction: column;
-  }
-
-  /* 🔥 Servicios en móviles muy pequeños */
-  .service-card {
-    min-width: 260px;
-    max-width: 260px;
-  }
-}
-
-/* 🔥 Para pantallas grandes, mantener el scroll horizontal */
-@media (min-width: 1400px) {
-  .services-grid {
-    justify-content: flex-start; /* Alinear al inicio si hay menos de 6 tarjetas */
-  }
-}
-.opinion-rating {
-  margin-bottom: 15px;
-  text-align: center;
-}
-
-.stars {
-  font-size: 1.2em;
-  margin-bottom: 5px;
-}
-
-.rating-text {
-  font-weight: bold;
-  color: #f39c12;
-  margin-bottom: 10px;
-}
-
-.opinion-text {
-  font-style: italic;
-  color: #ffe200;
-  line-height: 1.4;
-  margin-bottom: 10px;
-}
-
-.opinion-meta {
-  font-size: 0.85em;
-  color: #888;
-  text-align: center;
-}
-
-.opinion-meta small {
-  opacity: 0.8;
-}
+/* 🔥 MODAL DE ÉXITO */
 .success-modal {
   background: linear-gradient(145deg, #16213e, #1a0d2e);
   border: 3px solid #d4af37;
@@ -1538,8 +1317,96 @@
   }
 }
 
-/* Responsive para el modal de éxito */
+/* 🔥 RESPONSIVE */
 @media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .tarotistas-container {
+    padding: 0 1rem;
+    gap: 1.5rem;
+  }
+
+  .card {
+    min-width: 250px;
+    max-width: 250px;
+    height: 360px;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .blog-card.featured {
+    grid-row: span 1;
+    grid-column: span 1;
+  }
+
+  .blog-image {
+    height: 180px;
+  }
+
+  .blog-card.featured .blog-image {
+    height: 220px;
+  }
+
+  .blog-content {
+    padding: 1.5rem;
+  }
+
+  .blog-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .carousel-btn {
+    display: none;
+  }
+
+  .pagar-btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .services-grid {
+    padding: 0 1rem;
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    min-width: 280px;
+    max-width: 280px;
+    height: 480px;
+  }
+
+  .card-content {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .card-content h3 {
+    font-size: 1.4rem;
+  }
+
+  .card-content p {
+    font-size: 0.85rem;
+  }
+
+  .card-content li {
+    font-size: 0.85rem;
+    width: 95%;
+  }
+
+  .service-btn {
+    font-size: 0.9rem;
+    padding: 1rem 1.5rem;
+  }
+
   .success-modal {
     max-width: 95%;
   }
@@ -1551,180 +1418,262 @@
   .success-modal-content {
     padding: 2rem 1.5rem;
   }
+}
 
-  .success-actions {
+@media (max-width: 600px) {
+  .modal {
+    min-width: 90%;
+    padding: 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-buttons {
     flex-direction: column;
   }
+
+  .service-card {
+    min-width: 260px;
+    max-width: 260px;
+  }
 }
-/* MODAL DE ÉXITO */
-.success-modal {
+
+@media (min-width: 1400px) {
+  .services-grid {
+    justify-content: flex-start;
+  }
+}
+
+/* MODAL DE LOADING */
+.loading-overlay {
+  background: rgba(26, 13, 46, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+}
+
+.loading-modal {
   background: linear-gradient(145deg, #16213e, #1a0d2e);
   border: 3px solid #d4af37;
-  box-shadow: 0 20px 60px rgba(212, 175, 55, 0.4);
-  max-width: 500px;
-  width: 90%;
-  margin: 0 auto;
   border-radius: 20px;
+  padding: 0;
+  max-width: 400px;
+  width: 90%;
   overflow: hidden;
+  box-shadow: 0 20px 60px rgba(212, 175, 55, 0.4);
 }
 
-.success-modal-header {
-  background: linear-gradient(135deg, #d4af37, #b8941f);
+.loading-content {
   padding: 2rem;
-  text-align: center;
-  color: #1a0d2e;
-}
-
-.success-modal-header h2 {
-  font-family: "Cinzel Decorative", serif;
-  font-size: 2rem;
-  margin: 0;
-  text-shadow: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.success-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-10px);
-  }
-  60% {
-    transform: translateY(-5px);
-  }
-}
-
-.success-modal-content {
-  padding: 2.5rem;
   text-align: center;
   color: #f4e4bc;
 }
 
-.success-modal-content h3 {
-  font-size: 1.5rem;
-  color: #d4af37;
-  margin-bottom: 1.5rem;
-  font-weight: 600;
+/* SPINNER MÍSTICO */
+.mystical-spinner {
+  position: relative;
+  margin: 0 auto 2rem auto;
+  width: 120px;
+  height: 120px;
 }
 
-.success-modal-content p {
-  font-size: 1.1rem;
-  line-height: 1.6;
+.crystal-ball-loading {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.3), transparent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.inner-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, #d4af37, transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: innerPulse 1.5s ease-in-out infinite;
+}
+
+.outer-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #d4af37;
+  border-radius: 50%;
+  border-top: 2px solid transparent;
+  animation: spin 2s linear infinite;
+}
+
+.magic-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #d4af37;
+  border-radius: 50%;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 0 10px #d4af37;
+}
+
+.particle:nth-child(1) {
+  top: 20%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+  top: 80%;
+  left: 30%;
+  animation-delay: 0.6s;
+}
+
+.particle:nth-child(3) {
+  top: 30%;
+  right: 20%;
+  animation-delay: 1.2s;
+}
+
+.particle:nth-child(4) {
+  bottom: 20%;
+  right: 30%;
+  animation-delay: 1.8s;
+}
+
+.particle:nth-child(5) {
+  top: 50%;
+  left: 10%;
+  animation-delay: 2.4s;
+}
+
+/* ANIMACIONES */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes innerPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+}
+
+/* TEXTO DE LOADING */
+.loading-text h3 {
+  font-family: "Cinzel Decorative", serif;
+  font-size: 1.5rem;
+  color: #d4af37;
   margin-bottom: 1rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.loading-message {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
   opacity: 0.9;
 }
 
 .tarotista-name {
   color: #d4af37;
   font-weight: bold;
-  font-size: 1.2rem;
 }
 
-.success-actions {
-  margin-top: 2rem;
+/* PASOS DEL PROCESO */
+.loading-steps {
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.step {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  opacity: 0.4;
+  transition: all 0.5s ease;
 }
 
-.success-btn-primary {
-  background: linear-gradient(135deg, #d4af37, #b8941f);
-  color: #1a0d2e;
-  border: none;
-  padding: 1rem 2rem;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.step.active {
+  opacity: 1;
+  transform: scale(1.05);
 }
 
-.success-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+.step-icon {
+  font-size: 1.2rem;
+  width: 24px;
 }
 
-.success-btn-secondary {
-  background: transparent;
-  color: #d4af37;
-  border: 2px solid #d4af37;
-  padding: 1rem 2rem;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.success-btn-secondary:hover {
-  background: rgba(212, 175, 55, 0.1);
-  transform: translateY(-2px);
-}
-
-.success-modal-footer {
-  background: rgba(22, 33, 62, 0.5);
-  padding: 1.5rem;
-  text-align: center;
-}
-
-.success-modal-footer p {
-  margin: 0;
+.step-text {
   font-size: 0.9rem;
-  opacity: 0.8;
-  color: #f4e4bc;
 }
 
-.loading-dots {
-  display: inline-block;
-  margin-left: 0.5rem;
-}
-
-.loading-dots span {
-  animation: loadingDots 1.5s infinite ease-in-out;
-  display: inline-block;
-  margin: 0 2px;
-}
-
-.loading-dots span:nth-child(2) {
-  animation-delay: 0.3s;
-}
-
-.loading-dots span:nth-child(3) {
-  animation-delay: 0.6s;
-}
-
-@keyframes loadingDots {
-  0%, 80%, 100% {
-    opacity: 0.3;
-  }
-  40% {
-    opacity: 1;
-  }
+.loading-footer {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-top: 1.5rem;
+  font-style: italic;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .success-modal {
+  .loading-modal {
     max-width: 95%;
   }
-  
-  .success-modal-header h2 {
-    font-size: 1.5rem;
+
+  .loading-content {
+    padding: 1.5rem;
   }
-  
-  .success-modal-content {
-    padding: 2rem 1.5rem;
+
+  .mystical-spinner {
+    width: 100px;
+    height: 100px;
   }
 }

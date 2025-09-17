@@ -55,6 +55,8 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
   currentTestimonial = 0;
   totalTestimonials = 4;
 
+  loadingStep: number = 0;
+  showLoadingModal: boolean = false; // ← AGREGAR ESTA LÍNEA
   // Estados del pago
   showPaymentModal: boolean = false;
   showDataModal: boolean = false;
@@ -225,7 +227,7 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
         return;
       }
 
-      // Verificar el pago
+      // Verificar el pagohandlePaymentSubmit
       this.stripe
         .retrievePaymentIntent(paymentIntentClientSecret)
         .then(({ paymentIntent }) => {
@@ -531,10 +533,21 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
+    // 🔥 INICIAR LOADING
     this.isProcessingPayment = true;
     this.paymentError = null;
+    this.showLoadingModal = true; // ← MOSTRAR MODAL DE LOADING
+    this.loadingStep = 1; // ← Paso 1: Conectando
 
     console.log('💳 Confirmando pago...');
+
+    // 🔥 Simular progresión de pasos
+    setTimeout(() => {
+      if (this.showLoadingModal) {
+        // Solo si aún está en loading
+        this.loadingStep = 2; // Paso 2: Procesando pago
+      }
+    }, 1500);
 
     const { error, paymentIntent } = await this.stripe.confirmPayment({
       elements: this.elements,
@@ -546,6 +559,11 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
 
     if (error) {
       console.error('❌ Error en el pago:', error);
+
+      // 🔥 OCULTAR LOADING Y MOSTRAR ERROR
+      this.showLoadingModal = false;
+      this.loadingStep = 0;
+
       this.paymentError = error.message || 'Error inesperado durante el pago.';
       this.isProcessingPayment = false;
     } else if (paymentIntent) {
@@ -555,15 +573,14 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
         case 'succeeded':
           console.log('✅ ¡Pago exitoso para consulta de tarotista!');
 
-          // 🔥 INCREMENTAR CONSULTAS DEL TAROTISTA
-          if (this.selectedTarotista?.id) {
-            console.log(
-              `📊 Incrementando consultas para tarotista ID: ${this.selectedTarotista.id}`
-            );
+          // 🔥 Paso 3: Notificando al tarotista
+          this.loadingStep = 3;
 
+          // INCREMENTAR CONSULTAS DEL TAROTISTA
+          if (this.selectedTarotista?.id) {
             this.http
               .patch(
-                `${this.backendUrl}/api/pagos/incrementar-consultas-manual/${this.selectedTarotista.id}`,
+                `${this.backendUrl}/api/tarotistas/incrementar-consultas/${this.selectedTarotista.id}`,
                 {}
               )
               .subscribe({
@@ -572,18 +589,14 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
                     '✅ Consultas incrementadas exitosamente:',
                     response
                   );
-                  console.log(
-                    `🔢 Nueva cantidad de consultas: ${response.nuevaCantidadConsultas}`
-                  );
                 },
                 error: (error) => {
                   console.error('❌ Error incrementando consultas:', error);
-                  // No detenemos el flujo por esto, solo loggeamos el error
                 },
               });
           }
 
-          // 🔥 CERRAR MODAL DE PAGO Y MOSTRAR MODAL DE ÉXITO
+          // CERRAR MODAL DE PAGO
           this.showPaymentModal = false;
 
           // Limpiar elemento de pago
@@ -596,7 +609,7 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
             this.paymentElement = undefined;
           }
 
-          // 🔥 ENVIAR MENSAJE AL BACKEND DE MENSAJERÍA
+          // ENVIAR MENSAJE AL BACKEND DE MENSAJERÍA
           const mensajePayload = {
             sessionId: '1234',
             phoneNumberCliente: this.userData.telefono,
@@ -605,19 +618,12 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
             nombreDelCliente: `${this.userData.nombre} ${this.userData.apellido}`,
             message: `El cliente ${this.userData.nombre} ${
               this.userData.apellido
-            } (${this.userData.email}, ${
-              this.userData.telefono
-            }) reservó una consulta con ${this.selectedTarotista?.nombre}${
+            } ( ${this.userData.telefono} ) reservó una consulta con ${this.selectedTarotista?.nombre}${
               this.userData.fecha
                 ? ` para la fecha: ${this.userData.fecha}`
                 : ' para hoy'
             }.`,
           };
-
-          console.log(
-            '📤 Enviando mensaje automático al backend de mensajería:',
-            mensajePayload
-          );
 
           this.http
             .post(
@@ -631,8 +637,12 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
                   res
                 );
 
-                // 🔥 MOSTRAR MODAL DE ÉXITO
-                this.showSuccessModal = true;
+                // 🔥 OCULTAR LOADING Y MOSTRAR ÉXITO CON DELAY
+                setTimeout(() => {
+                  this.showLoadingModal = false;
+                  this.loadingStep = 0;
+                  this.showSuccessModal = true;
+                }, 2000); // 2 segundos para que se vea la finalización
               },
               error: (err) => {
                 console.error(
@@ -640,23 +650,39 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
                   err
                 );
 
-                // 🔥 MOSTRAR MODAL DE ÉXITO AUNQUE HAYA ERROR EN MENSAJERÍA
-                this.showSuccessModal = true;
+                // 🔥 MOSTRAR ÉXITO AUNQUE HAYA ERROR EN MENSAJERÍA
+                setTimeout(() => {
+                  this.showLoadingModal = false;
+                  this.loadingStep = 0;
+                  this.showSuccessModal = true;
+                }, 2000);
               },
             });
 
-          // Resetear estados
           this.isProcessingPayment = false;
           break;
+
         case 'processing':
           console.log('⏳ Pago en proceso...');
-          this.paymentError =
-            'El pago se está procesando. Te notificaremos cuando esté completo.';
-          this.isProcessingPayment = false;
+
+          // 🔥 MANTENER LOADING PERO CAMBIAR MENSAJE
+          this.loadingStep = 2;
+          setTimeout(() => {
+            this.showLoadingModal = false;
+            this.loadingStep = 0;
+            this.paymentError =
+              'El pago se está procesando. Te notificaremos cuando esté completo.';
+            this.isProcessingPayment = false;
+          }, 3000);
           break;
 
         case 'requires_payment_method':
           console.log('❌ Pago falló - se requiere otro método de pago');
+
+          // 🔥 OCULTAR LOADING Y MOSTRAR ERROR
+          this.showLoadingModal = false;
+          this.loadingStep = 0;
+
           this.paymentError =
             'El pago falló. Por favor intenta con otro método de pago.';
           this.isProcessingPayment = false;
@@ -664,6 +690,11 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
 
         case 'requires_action':
           console.log('⚠️ Se requiere acción adicional del usuario');
+
+          // 🔥 OCULTAR LOADING Y MOSTRAR ERROR
+          this.showLoadingModal = false;
+          this.loadingStep = 0;
+
           this.paymentError =
             'Se requiere una acción adicional para completar el pago.';
           this.isProcessingPayment = false;
@@ -671,12 +702,22 @@ export class TarotistasComponent implements OnInit, AfterViewInit, OnDestroy {
 
         default:
           console.log(`⚠️ Estado de pago desconocido: ${paymentIntent.status}`);
+
+          // 🔥 OCULTAR LOADING Y MOSTRAR ERROR
+          this.showLoadingModal = false;
+          this.loadingStep = 0;
+
           this.paymentError = `Estado del pago: ${paymentIntent.status}. Por favor intenta de nuevo.`;
           this.isProcessingPayment = false;
           break;
       }
     } else {
       console.error('❌ No se pudo determinar el estado del pago');
+
+      // 🔥 OCULTAR LOADING Y MOSTRAR ERROR
+      this.showLoadingModal = false;
+      this.loadingStep = 0;
+
       this.paymentError = 'No se pudo determinar el estado del pago.';
       this.isProcessingPayment = false;
     }

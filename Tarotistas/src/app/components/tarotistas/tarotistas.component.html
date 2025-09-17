@@ -92,7 +92,9 @@
           <h3>{{ t.nombre }}</h3>
           <p>⭐ {{ t.calificacion }} ({{ t.cantidad_calificaciones }})</p>
           <p>{{ t.estado === "online" ? "🟢 En línea" : "🔴 Desconectado" }}</p>
-          <p><strong>Precio:</strong> {{ t.precio | currency : "€" }}/consulta</p>
+          <p>
+            <strong>Precio:</strong> {{ t.precio | currency : "€" }}/consulta
+          </p>
 
           <!-- Botón de pagar SOLO para cartas de tarotistas (no opinion) -->
           <button
@@ -105,8 +107,7 @@
 
           <ng-template #opinion>
             <!-- 🔥 CALIFICACIÓN DINÁMICA BASADA EN EL TAROTISTA ANTERIOR -->
-            <div class="opinion-rating">
-            </div>
+            <div class="opinion-rating"></div>
             <p class="opinion-text">
               {{ getOpinionMessage(getPreviousTarotista(i).calificacion) }}
             </p>
@@ -633,43 +634,94 @@
       <div class="success-icon">🎉</div>
       <h2>¡Gracias por tu compra!</h2>
     </div>
-    
+
     <div class="success-modal-content">
       <h3>✅ Pago realizado con éxito</h3>
-      
+
       <p>
-        En unos momentos 
+        En unos momentos
         <span class="tarotista-name">{{ selectedTarotista?.nombre }}</span>
         se comunicará contigo para iniciar tu consulta.
       </p>
-      
+
       <p>
-        Te invitamos a que sigas explorando la página mientras esperas pacientemente la comunicación
+        Te invitamos a que sigas explorando la página mientras esperas
+        pacientemente la comunicación
         <span class="loading-dots">
           <span>.</span><span>.</span><span>.</span>
         </span>
       </p>
-      
+
       <div class="success-actions">
         <button class="success-btn-primary" (click)="explorarServicios()">
           🔮 Explorar Otros Servicios
         </button>
-        
+
         <button class="success-btn-secondary" (click)="verOtrosTarotistas()">
           👥 Ver Otros Tarotistas
         </button>
-        
+
         <button class="success-btn-secondary" (click)="cerrarModalExito()">
           ✨ Continuar Navegando
         </button>
       </div>
     </div>
-    
+
     <div class="success-modal-footer">
       <p>
-        💌 Recibirás un email de confirmación en: <strong>{{ userData?.email }}</strong>
+        💌 Recibirás un email de confirmación en:
+        <strong>{{ userData?.email }}</strong>
       </p>
     </div>
   </div>
 </div>
+<!-- MODAL DE LOADING/PROCESANDO -->
+<div *ngIf="showLoadingModal" class="modal-overlay loading-overlay">
+  <div class="modal loading-modal">
+    <div class="loading-content">
+      <!-- Spinner místico -->
+      <div class="mystical-spinner">
+        <div class="crystal-ball-loading">
+          <div class="inner-glow"></div>
+          <div class="outer-ring"></div>
+          <div class="magic-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+          </div>
+        </div>
+      </div>
 
+      <!-- Texto de estado -->
+      <div class="loading-text">
+        <h3>✨ Procesando tu pago ✨</h3>
+        <p class="loading-message">
+          Las energías cósmicas están alineando tu consulta con
+          <span class="tarotista-name">{{ selectedTarotista?.nombre }}</span>
+        </p>
+
+        <!-- Pasos del proceso -->
+        <div class="loading-steps">
+          <div class="step" [class.active]="loadingStep >= 1">
+            <span class="step-icon">🔮</span>
+            <span class="step-text">Conectando con el universo...</span>
+          </div>
+          <div class="step" [class.active]="loadingStep >= 2">
+            <span class="step-icon">💫</span>
+            <span class="step-text">Procesando tu pago...</span>
+          </div>
+          <div class="step" [class.active]="loadingStep >= 3">
+            <span class="step-icon">🌟</span>
+            <span class="step-text">Notificando al tarotista...</span>
+          </div>
+        </div>
+
+        <p class="loading-footer">
+          <em>Por favor no cierres esta ventana</em>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
