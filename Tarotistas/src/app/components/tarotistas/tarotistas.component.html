@@ -1,0 +1,675 @@
+<section class="hero-section">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>
+        ¿Estás listo para escuchar lo que tu destino está tratando de decirte?
+      </h1>
+      <p class="hero-subtitle">
+        Conecta con tu guía interior y transforma tus decisiones claves con una
+        consulta que abarca lo más importante de tu vida; amor, dinero, trabajo…
+        y lo que aún no has descubierto
+      </p>
+      <div class="hero-features">
+        <div class="feature">
+          <span class="feature-icon">🔮</span>
+          <span>Tarotistas Certificados</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">💫</span>
+          <span>Consultas 24/7</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🌙</span>
+          <span>Consejos Energéticos</span>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn-primary">Consulta Ahora</button>
+        <button class="btn-secondary">Conocer Más</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="crystal-ball">
+        <div class="mystical-glow"></div>
+        <img src="/logo.png" alt="Bola de cristal" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTADÍSTICAS -->
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stat-item">
+      <div class="stat-number">15,000+</div>
+      <div class="stat-label">Consultas Realizadas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Tarotistas Expertos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Satisfacción del Cliente</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">Disponibilidad</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN INTRO ORIGINAL (modificada) -->
+<section class="intro">
+  <h2>Elige tu Tarotista Ideal</h2>
+  <p>
+    Cada tarotista tiene un don único y una conexión especial con el mundo
+    espiritual. Explora los perfiles de nuestros expertos y encuentra la guía
+    perfecta para tu consulta.
+  </p>
+  <p class="highlight">Selecciona el tarotista que más resuene contigo</p>
+</section>
+
+<!-- SECCIÓN DE CARTAS ORIGINAL -->
+<section class="tarotistas-wrapper">
+  <div class="tarotistas-container">
+    <div
+      class="card"
+      *ngFor="let t of tarotistas; let i = index"
+      (mouseenter)="flipCard(i)"
+    >
+      <div class="card-inner" [ngClass]="{ flipped: t.flipped }">
+        <div class="card-back"></div>
+        <div class="card-front" [ngClass]="{ opinion: i % 2 !== 0 }">
+          <!-- 🔥 CAMBIO AQUÍ: Usar el método para obtener la URL de la imagen -->
+          <img
+            [src]="obtenerUrlImagen(t)"
+            *ngIf="i % 2 === 0; else opinion"
+            class="foto"
+            [alt]="t.nombre"
+            (error)="onImageError($event)"
+          />
+          <h3>{{ t.nombre }}</h3>
+          <p>⭐ {{ t.calificacion }} ({{ t.cantidad_calificaciones }})</p>
+          <p>{{ t.estado === "online" ? "🟢 En línea" : "🔴 Desconectado" }}</p>
+          <p><strong>Precio:</strong> {{ t.precio | currency : "€" }}/consulta</p>
+
+          <!-- Botón de pagar SOLO para cartas de tarotistas (no opinion) -->
+          <button
+            *ngIf="i % 2 === 0"
+            (click)="abrirFormulario(t)"
+            class="pagar-btn"
+          >
+            💳 Pagar Consulta
+          </button>
+
+          <ng-template #opinion>
+            <!-- 🔥 CALIFICACIÓN DINÁMICA BASADA EN EL TAROTISTA ANTERIOR -->
+            <div class="opinion-rating">
+            </div>
+            <p class="opinion-text">
+              {{ getOpinionMessage(getPreviousTarotista(i).calificacion) }}
+            </p>
+            <div class="opinion-meta">
+              <small
+                >Calificación promedio de
+                {{ getPreviousTarotista(i).cantidad_calificaciones }}
+                consultas</small
+              >
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECCIÓN DE TESTIMONIOS CON CARRUSEL -->
+<section class="testimonials-section">
+  <div class="testimonials-container">
+    <h2>Experiencias Transformadoras</h2>
+    <p class="testimonials-subtitle">
+      Descubre cómo nuestros tarotistas han iluminado el camino de miles de
+      personas
+    </p>
+
+    <div class="testimonials-carousel">
+      <div class="testimonial-track" #testimonialTrack>
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+              "La consulta con María cambió mi perspectiva completamente. Sus
+              predicciones fueron increíblemente precisas y me ayudó a tomar
+              decisiones importantes en mi vida amorosa."
+            </p>
+            <div class="testimonial-author">
+              <img src="/fotoPerfil2.png" alt="Cliente" />
+              <div>
+                <strong>Carmen Rodríguez</strong>
+                <span>Consultante desde 2022</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+              "Increíble experiencia. El tarotista conectó inmediatamente
+              conmigo y me proporcionó la claridad que tanto necesitaba sobre mi
+              carrera profesional. Altamente recomendado."
+            </p>
+            <div class="testimonial-author">
+              <img src="/fotoperfil.png" alt="Cliente" />
+              <div>
+                <strong>Miguel Ángel Torres</strong>
+                <span>Cliente frecuente</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+              "Después de meses de incertidumbre, finalmente encontré las
+              respuestas que buscaba. La conexión espiritual fue real y las
+              predicciones se están cumpliendo."
+            </p>
+            <div class="testimonial-author">
+              <img src="/Selfie.webp" alt="Cliente" />
+              <div>
+                <strong>Ana Lucía Mendoza</strong>
+                <span>Consultante desde 2021</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+              "La energía y sabiduría del tarotista me impresionaron. No solo
+              predijo eventos futuros, sino que me ayudó a entender patrones en
+              mi vida que no había visto antes."
+            </p>
+            <div class="testimonial-author">
+              <img src="/Foto2.webp" alt="Cliente" />
+              <div>
+                <strong>Isabella Silva</strong>
+                <span>Cliente desde 2020</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-btn prev-btn" (click)="prevTestimonial()">
+        ‹
+      </button>
+      <button class="carousel-btn next-btn" (click)="nextTestimonial()">
+        ›
+      </button>
+
+      <div class="carousel-dots">
+        <span class="dot active" (click)="goToTestimonial(0)"></span>
+        <span class="dot" (click)="goToTestimonial(1)"></span>
+        <span class="dot" (click)="goToTestimonial(2)"></span>
+        <span class="dot" (click)="goToTestimonial(3)"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG PREVIEW SECTION -->
+<section class="blog-section">
+  <div class="blog-container">
+    <h2>Explora el Mundo del Tarot</h2>
+    <p class="blog-subtitle">
+      Artículos, guías y consejos para profundizar en tu conocimiento espiritual
+    </p>
+
+    <div class="blog-grid">
+      <article class="blog-card featured">
+        <div class="blog-image">
+          <img src="/TiradaCompleta.png" alt="Guía completa del tarot" />
+          <div class="blog-category">Guía Completa</div>
+        </div>
+        <div class="blog-content">
+          <h3>Guía Completa para Principiantes en el Tarot</h3>
+          <p>
+            Descubre los fundamentos del tarot, desde la historia de las cartas
+            hasta cómo interpretar tu primera tirada...
+          </p>
+          <div class="blog-meta"></div>
+          <button class="blog-read-more" (click)="navegarAPdf('guia-completa')">
+            Leer más →
+          </button>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-image">
+          <img src="/Arcanos.png" alt="Significado arcanos mayores" />
+          <div class="blog-category">Arcanos</div>
+        </div>
+        <div class="blog-content">
+          <h3>Los 22 Arcanos Mayores y sus Significados</h3>
+          <p>
+            Una exploración profunda de cada carta del tarot y su simbolismo
+            único...
+          </p>
+          <div class="blog-meta"></div>
+          <button
+            class="blog-read-more"
+            (click)="navegarAPdf('arcanos-mayores')"
+          >
+            Leer más →
+          </button>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-image">
+          <img src="/TarotLuna.png" alt="Luna llena y tarot" />
+          <div class="blog-category">Rituales</div>
+        </div>
+        <div class="blog-content">
+          <h3>Rituales de Luna Llena para Potenciar tus Lecturas</h3>
+          <p>
+            Aprende a conectar con la energía lunar para lecturas más
+            precisas...
+          </p>
+          <div class="blog-meta"></div>
+          <button class="blog-read-more" (click)="navegarAPdf('rituales-luna')">
+            Leer más →
+          </button>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-image">
+          <img src="/TiradaAvanzada.png" alt="Tiradas de tarot avanzadas" />
+          <div class="blog-category">Técnicas</div>
+        </div>
+        <div class="blog-content">
+          <h3>5 Tiradas de Tarot Avanzadas para Situaciones Complejas</h3>
+          <p>
+            Técnicas especializadas para cuando necesitas respuestas más
+            profundas...
+          </p>
+          <div class="blog-meta"></div>
+          <button
+            class="blog-read-more"
+            (click)="navegarAPdf('tiradas-avanzadas')"
+          >
+            Leer más →
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <div class="blog-cta">
+      <button class="btn-outline">Ver Todos los Artículos</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS ADICIONALES -->
+<section class="services-section">
+  <div class="services-container">
+    <h2>Servicios Adicionales</h2>
+    <p class="services-subtitle">
+      Complementa tu experiencia espiritual con nuestros servicios
+      especializados
+    </p>
+
+    <div class="services-grid">
+      <!-- Significado de sueños -->
+      <div class="service-card">
+        <div
+          class="card-background"
+          style="background-image: url('/SER-SUEÑOS.png')"
+        ></div>
+        <div class="card-content">
+          <h3>Significado de sueños</h3>
+          <p>
+            Sesiones especializadas para interpretar tus sueños y descubrir su
+            mensaje oculto.
+          </p>
+          <ul>
+            <li>Análisis de símbolos oníricos</li>
+            <li>Interpretación de pesadillas</li>
+            <li>Conexión con el subconsciente</li>
+          </ul>
+          <a
+            class="service-btn"
+            href="https://ecosdeloraculo.com/significado-sueños"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Consultar Ahora</a
+          >
+        </div>
+      </div>
+
+      <!-- Mapa vocacional -->
+      <div class="service-card">
+        <div
+          class="card-background"
+          style="background-image: url('/SER-VOCACIONAL.png')"
+        ></div>
+        <div class="card-content">
+          <h3>Mapa vocacional</h3>
+          <p>
+            Guía espiritual para decisiones de carrera, emprendimientos y
+            crecimiento profesional.
+          </p>
+          <ul>
+            <li>Vocación y propósito de vida</li>
+            <li>Momento ideal para cambios</li>
+            <li>Oportunidades ocultas</li>
+          </ul>
+          <a
+            class="service-btn"
+            href="https://ecosdeloraculo.com/mapa-vocacional"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explorar Servicio</a
+          >
+        </div>
+      </div>
+
+      <!-- Tabla nacimiento -->
+      <div class="service-card">
+        <div
+          class="card-background"
+          style="background-image: url('/SER-NACIMI.png')"
+        ></div>
+        <div class="card-content">
+          <h3>Tabla de nacimiento</h3>
+          <p>
+            Armonización del hogar y resolución de conflictos familiares a
+            través de la sabiduría ancestral.
+          </p>
+          <ul>
+            <li>Dinámicas familiares</li>
+            <li>Sanación de relaciones</li>
+            <li>Protección del hogar</li>
+          </ul>
+          <a
+            class="service-btn"
+            href="https://ecosdeloraculo.com/carta-natal"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Solicitar Consulta</a
+          >
+        </div>
+      </div>
+
+      <!-- Conexión amorosa -->
+      <div class="service-card">
+        <div
+          class="card-background"
+          style="background-image: url('/SER-CALCU.png')"
+        ></div>
+        <div class="card-content">
+          <h3>Conexión amorosa</h3>
+          <p>
+            Sesiones especializadas para resolver conflictos amorosos y
+            fortalecer vínculos emocionales.
+          </p>
+          <ul>
+            <li>Análisis de compatibilidad</li>
+            <li>Resolución de conflictos</li>
+            <li>Predicciones futuras de la relación</li>
+          </ul>
+          <a
+            class="service-btn"
+            href="https://ecosdeloraculo.com/calculadora-amor"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar Ahora</a
+          >
+        </div>
+      </div>
+
+      <!-- Hóroscopo -->
+      <div class="service-card">
+        <div
+          class="card-background"
+          style="background-image: url('/SER-HOROSC.png')"
+        ></div>
+        <div class="card-content">
+          <h3>Hóroscopo</h3>
+          <p>
+            Predicciones personalizadas basadas en tu signo zodiacal y posición
+            de los astros.
+          </p>
+          <ul>
+            <li>Predicciones diarias</li>
+            <li>Compatibilidad zodiacal</li>
+            <li>Influencia planetaria</li>
+          </ul>
+          <a
+            class="service-btn"
+            href="https://ecosdeloraculo.com/calculadora-del-amor"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Comenzar Camino</a
+          >
+        </div>
+      </div>
+
+      <!-- Numerología -->
+      <div class="service-card">
+        <div
+          class="card-background"
+          style="background-image: url('/SER-NUMER.png')"
+        ></div>
+        <div class="card-content">
+          <h3>Lectura de numerología</h3>
+          <p>
+            Sesiones especializadas para analizar tu fecha de nacimiento y
+            descubrir tu propósito de vida.
+          </p>
+          <ul>
+            <li>Análisis de números personales</li>
+            <li>Interpretación de ciclos de vida</li>
+            <li>Predicciones basadas en tu numerología</li>
+          </ul>
+          <a
+            class="service-btn"
+            href="https://ecosdeloraculo.com/numerologia"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar Ahora</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL DE DATOS DEL CLIENTE -->
+<div *ngIf="showDataModal" class="modal-overlay" (click)="cerrarFormulario()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <!-- Botón de cerrar -->
+    <button class="close-button" (click)="cerrarFormulario()">×</button>
+
+    <!-- Encabezado con ícono -->
+    <h2>📋 Completa tus datos para continuar</h2>
+
+    <p style="color: #666; margin-bottom: 25px">
+      Para proceder con el pago, necesitamos algunos datos:
+    </p>
+
+    <form (ngSubmit)="iniciarPago()" #dataForm="ngForm">
+      <h3 style="color: #4a4a4a; margin-bottom: 15px">Datos Personales</h3>
+
+      <!-- Nombre y Apellido en fila -->
+      <div class="form-row">
+        <div>
+          <label>Nombre *:</label>
+          <input
+            type="text"
+            [(ngModel)]="userData.nombre"
+            name="nombre"
+            placeholder="Tu nombre"
+            required
+          />
+        </div>
+        <div>
+          <label>Apellido *:</label>
+          <input
+            type="text"
+            [(ngModel)]="userData.apellido"
+            name="apellido"
+            placeholder="Tu apellido"
+            required
+          />
+        </div>
+      </div>
+
+      <div>
+        <label>Email *:</label>
+        <input
+          type="email"
+          [(ngModel)]="userData.email"
+          name="email"
+          placeholder="tu@email.com"
+          required
+        />
+        <small style="color: #666"
+          >Te llegará una factura al correo electrónico</small
+        >
+      </div>
+
+      <div>
+        <label>Teléfono *</label>
+        <input
+          type="tel"
+          [(ngModel)]="userData.telefono"
+          name="telefono"
+          placeholder="+34 123 456 789"
+          required
+        />
+      </div>
+
+      <div>
+        <label>¿Quieres agendar una fecha? (Opcional):</label>
+        <input
+          type="datetime-local"
+          [(ngModel)]="userData.fecha"
+          name="fecha"
+        />
+      </div>
+
+      <h3 style="color: #4a4a4a; margin: 25px 0 15px 0">
+        Información del Pago
+      </h3>
+
+      <div class="precio">
+        Importe: {{ selectedTarotista?.precio | currency : "USD" }}
+      </div>
+
+      <div class="modal-buttons">
+        <button type="submit" [disabled]="!dataForm.valid">
+          Continuar al Pago
+        </button>
+        <button type="button" (click)="cerrarFormulario()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL DE PAGO STRIPE -->
+<div *ngIf="showPaymentModal" class="modal-overlay payment-modal-overlay">
+  <div class="modal payment-modal">
+    <button class="close-button" (click)="cancelPayment()">×</button>
+
+    <h2>💳 Pagar consulta con {{ selectedTarotista?.nombre }}</h2>
+
+    <!-- Elemento de pago de Stripe -->
+    <div id="payment-element-container-tarotista"></div>
+
+    <!-- Errores -->
+    <div *ngIf="paymentError" class="error">{{ paymentError }}</div>
+
+    <!-- Botones -->
+    <div class="modal-buttons">
+      <button
+        (click)="handlePaymentSubmit()"
+        [disabled]="isProcessingPayment"
+        class="pay-button"
+      >
+        {{
+          isProcessingPayment
+            ? "Procesando..."
+            : "Pagar " + (selectedTarotista?.precio | currency : "USD")
+        }}
+      </button>
+      <button
+        type="button"
+        (click)="cancelPayment()"
+        [disabled]="isProcessingPayment"
+      >
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE ÉXITO -->
+<div *ngIf="showSuccessModal" class="modal-overlay">
+  <div class="modal success-modal">
+    <div class="success-modal-header">
+      <div class="success-icon">🎉</div>
+      <h2>¡Gracias por tu compra!</h2>
+    </div>
+    
+    <div class="success-modal-content">
+      <h3>✅ Pago realizado con éxito</h3>
+      
+      <p>
+        En unos momentos 
+        <span class="tarotista-name">{{ selectedTarotista?.nombre }}</span>
+        se comunicará contigo para iniciar tu consulta.
+      </p>
+      
+      <p>
+        Te invitamos a que sigas explorando la página mientras esperas pacientemente la comunicación
+        <span class="loading-dots">
+          <span>.</span><span>.</span><span>.</span>
+        </span>
+      </p>
+      
+      <div class="success-actions">
+        <button class="success-btn-primary" (click)="explorarServicios()">
+          🔮 Explorar Otros Servicios
+        </button>
+        
+        <button class="success-btn-secondary" (click)="verOtrosTarotistas()">
+          👥 Ver Otros Tarotistas
+        </button>
+        
+        <button class="success-btn-secondary" (click)="cerrarModalExito()">
+          ✨ Continuar Navegando
+        </button>
+      </div>
+    </div>
+    
+    <div class="success-modal-footer">
+      <p>
+        💌 Recibirás un email de confirmación en: <strong>{{ userData?.email }}</strong>
+      </p>
+    </div>
+  </div>
+</div>
+

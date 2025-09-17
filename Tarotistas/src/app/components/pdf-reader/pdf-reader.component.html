@@ -1,0 +1,152 @@
+<div class="pdf-reader-container">
+  <!-- 📌 BARRA SUPERIOR UNIFICADA -->
+  <div class="pdf-topbar">
+    <!-- Información -->
+    <div class="pdf-info">
+      <h1>{{ titulo }}</h1>
+      <p>{{ descripcion }}</p>
+      <span class="badge" [ngClass]="hasAccesoCompleto ? 'premium' : 'free'">
+        {{ hasAccesoCompleto ? "Acceso Completo" : "Vista Previa (5 páginas)" }}
+      </span>
+    </div>
+
+    <!-- Controles de zoom -->
+    <div class="pdf-controls">
+      <button (click)="cambiarZoom(-0.1)" class="control-btn">🔍-</button>
+      <span class="zoom-level">{{ (escala * 100).toFixed(0) }}%</span>
+      <button (click)="cambiarZoom(0.1)" class="control-btn">🔍+</button>
+    </div>
+
+    <!-- Navegación -->
+    <div class="pdf-navigation">
+      <button
+        (click)="paginaAnterior()"
+        [disabled]="paginaActual === 1"
+        class="nav-btn"
+      >
+        ⬅️
+      </button>
+
+      <input
+        type="number"
+        [value]="paginaActual"
+        (change)="irAPagina($event)"
+        min="1"
+        [max]="hasAccesoCompleto ? totalPaginas : paginasGratis"
+        class="page-input"
+      />
+      <span>/ {{ hasAccesoCompleto ? totalPaginas : paginasGratis }}</span>
+
+      <button (click)="paginaSiguiente()" class="nav-btn">➡️</button>
+    </div>
+
+    <!-- Progreso -->
+    <div class="reading-progress">
+      <div class="progress-bar">
+        <div
+          class="progress-fill"
+          [style.width.%]="
+            (paginaActual /
+              (hasAccesoCompleto ? totalPaginas : paginasGratis)) *
+            100
+          "
+        ></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📖 VISOR DE PDF -->
+  <div class="pdf-viewer">
+    <pdf-viewer
+      [src]="pdfUrl"
+      [page]="paginaActual"
+      [render-text]="true"
+      [show-all]="false"
+      [zoom]="escala"
+      (after-load-complete)="totalPaginas = $event.numPages"
+      style="display: block; width: 100%; height: 80vh"
+    ></pdf-viewer>
+
+    <!-- Overlay Premium si no hay acceso -->
+    <div
+      class="premium-overlay"
+      *ngIf="!hasAccesoCompleto && paginaActual > paginasGratis"
+    >
+      <div class="overlay-content">
+        <h3>🔒 Contenido Premium</h3>
+        <p>Has llegado al límite de la vista previa gratuita</p>
+        <p class="precio">
+          Acceso completo por solo <strong>${{ precio }}</strong>
+        </p>
+        <button class="btn-unlock" (click)="abrirModalPago()">
+          🚀 Desbloquear Ahora
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 💳 MODAL DE PAGO -->
+<div class="modal-overlay" *ngIf="showPaymentModal" (click)="cerrarModal()">
+  <div class="modal payment-modal" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="cerrarModal()">×</button>
+
+    <div class="modal-header">
+      <h2>🔓 Desbloquear Contenido Premium</h2>
+      <div class="product-info">
+        <h3>{{ titulo }}</h3>
+        <p>Acceso completo a todas las {{ totalPaginas }} páginas</p>
+        <div class="precio-destacado">${{ precio }}</div>
+      </div>
+    </div>
+
+    <form (ngSubmit)="procesarPago()" #paymentForm="ngForm">
+      <div class="form-group">
+        <label>Email:</label>
+        <input
+          type="email"
+          [(ngModel)]="userData.email"
+          name="email"
+          required
+          placeholder="tu@email.com"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Nombre:</label>
+        <input
+          type="text"
+          [(ngModel)]="userData.nombre"
+          name="nombre"
+          required
+          placeholder="Tu nombre completo"
+        />
+      </div>
+
+      <!-- Stripe Element -->
+      <div id="payment-element-pdf" class="stripe-element"></div>
+
+      <!-- Errores -->
+      <div class="error" *ngIf="paymentError">{{ paymentError }}</div>
+
+      <!-- Botón de pago -->
+      <button
+        type="submit"
+        [disabled]="!paymentForm.valid || isProcessingPayment"
+        class="pay-button"
+      >
+        {{ isProcessingPayment ? 'Procesando...' : `Pagar $${precio} - Desbloquear` }}
+      </button>
+
+      <!-- 🔬 Simulación de pago (testing) -->
+      <button type="button" (click)="simularPagoExitoso()" class="test-button">
+        🧪 SIMULAR PAGO EXITOSO (Testing)
+      </button>
+    </form>
+
+    <div class="security-info">
+      <p>🔒 Pago seguro procesado por Stripe</p>
+      <p>✅ Acceso inmediato después del pago</p>
+    </div>
+  </div>
+</div>

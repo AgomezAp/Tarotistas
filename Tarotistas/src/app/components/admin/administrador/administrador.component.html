@@ -1,0 +1,585 @@
+<div class="admin-dashboard">
+  <!-- 🔥 HEADER -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>🔮 Dashboard de Administración</h1>
+      <div class="header-actions">
+        <button class="btn-export" (click)="exportarDatos()">
+          📊 Exportar
+        </button>
+        <button class="btn-logout" (click)="logout()">
+          🚪 Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 🔥 MENSAJES -->
+  <div class="messages" *ngIf="successMessage || errorMessage">
+    <div class="message success" *ngIf="successMessage">
+      ✅ {{ successMessage }}
+    </div>
+    <div class="message error" *ngIf="errorMessage">
+      ❌ {{ errorMessage }}
+    </div>
+  </div>
+
+  <!-- 🔥 LOADING -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+
+  <!-- 🔥 ESTADÍSTICAS -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card total">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+          <h3>{{ stats.total }}</h3>
+          <p>Total Tarotistas</p>
+        </div>
+      </div>
+      
+      <div class="stat-card online">
+        <div class="stat-icon">🟢</div>
+        <div class="stat-info">
+          <h3>{{ stats.online }}</h3>
+          <p>Online</p>
+        </div>
+      </div>
+      
+      <div class="stat-card offline">
+        <div class="stat-icon">🔴</div>
+        <div class="stat-info">
+          <h3>{{ stats.offline }}</h3>
+          <p>Offline</p>
+        </div>
+      </div>
+      
+      <div class="stat-card rating">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-info">
+          <h3>{{ formatRating(stats.promedioCalificacion) }}</h3>
+          <p>Calificación Promedio</p>
+        </div>
+      </div>
+      
+      <div class="stat-card consultas">
+        <div class="stat-icon">💬</div>
+        <div class="stat-info">
+          <h3>{{ stats.totalConsultas }}</h3>
+          <p>Total Consultas</p>
+        </div>
+      </div>
+      
+      <div class="stat-card ingresos">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <h3>{{ formatCurrency(stats.ingresosPotenciales) }}</h3>
+          <p>Ingresos Potenciales</p>
+        </div>
+      </div>
+    </div>
+    
+    <button class="btn-stats" (click)="openStatsModal()">
+      📊 Ver Estadísticas Detalladas
+    </button>
+  </section>
+
+  <!-- 🔥 CONTROLES -->
+  <section class="controls-section">
+    <div class="controls-grid">
+      <!-- Búsqueda -->
+      <div class="search-box">
+        <input 
+          type="text" 
+          placeholder="🔍 Buscar tarotistas..."
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="onSearch()"
+          class="search-input">
+        <button class="btn-search" (click)="onSearch()">Buscar</button>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters">
+        <select [(ngModel)]="filtroEstado" (change)="onFilterChange()" class="filter-select">
+          <option value="todos">📋 Todos los Estados</option>
+          <option value="online">🟢 Online</option>
+          <option value="offline">🔴 Offline</option>
+        </select>
+        
+        <button class="btn-clear" (click)="limpiarFiltros()">🗑️ Limpiar</button>
+      </div>
+
+      <!-- Acciones -->
+      <div class="actions">
+        <button class="btn-primary" (click)="openCreateModal()">
+          ➕ Nuevo Tarotista
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔥 TABLA DE TAROTISTAS -->
+  <section class="table-section">
+    <div class="table-header">
+      <h2>📋 Lista de Tarotistas ({{ total }} registros)</h2>
+      
+      <!-- Paginación Superior -->
+      <div class="pagination-info">
+        <span>Mostrando {{ (paginaActual - 1) * tamanoPagina + 1 }} - {{ Math.min(paginaActual * tamanoPagina, total) }} de {{ total }}</span>
+        <select [(ngModel)]="tamanoPagina" (change)="cambiarTamanoPagina($event)" class="page-size-select">
+          <option *ngFor="let size of tamanosPagina" [value]="size">{{ size }} por página</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="tarotistas-table">
+        <thead>
+          <tr>
+            <th (click)="ordenarPor('foto_perfil')" class="sortable">
+              📷 Foto
+            </th>
+            <th (click)="ordenarPor('nombre')" class="sortable">
+              👤 Nombre
+              <span class="sort-indicator" *ngIf="ordenActual === 'nombre'">
+                {{ direccionOrden === 'asc' ? '↑' : '↓' }}
+              </span>
+            </th>
+            <th (click)="ordenarPor('estado')" class="sortable">
+              🔘 Estado
+              <span class="sort-indicator" *ngIf="ordenActual === 'estado'">
+                {{ direccionOrden === 'asc' ? '↑' : '↓' }}
+              </span>
+            </th>
+            <th (click)="ordenarPor('precio')" class="sortable">
+              💰 Precio
+              <span class="sort-indicator" *ngIf="ordenActual === 'precio'">
+                {{ direccionOrden === 'asc' ? '↑' : '↓' }}
+              </span>
+            </th>
+            <th (click)="ordenarPor('calificacion')" class="sortable">
+              ⭐ Calificación
+              <span class="sort-indicator" *ngIf="ordenActual === 'calificacion'">
+                {{ direccionOrden === 'asc' ? '↑' : '↓' }}
+              </span>
+            </th>
+            <th (click)="ordenarPor('cantidad_consultas')" class="sortable">
+              💬 Consultas
+              <span class="sort-indicator" *ngIf="ordenActual === 'cantidad_consultas'">
+                {{ direccionOrden === 'asc' ? '↑' : '↓' }}
+              </span>
+            </th>
+            <th>🛠️ Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tarotista of tarotistasPagenados; let i = index" class="table-row">
+            <td class="foto-cell">
+              <img 
+                [src]="obtenerUrlImagen(tarotista)" 
+                [alt]="tarotista.nombre"
+                class="tarotista-avatar"
+                (click)="openImageModal(tarotista)">
+            </td>
+            
+            <td class="nombre-cell">
+              <div class="nombre-info">
+                <strong>{{ tarotista.nombre }}</strong>
+                <small *ngIf="tarotista.email">📧 {{ tarotista.email }}</small>
+                <small *ngIf="tarotista.phoneNumberMaestro">📱 {{ tarotista.phoneNumberMaestro }}</small>
+              </div>
+            </td>
+            
+            <td class="estado-cell">
+              <span 
+                class="estado-badge"
+                [class.online]="tarotista.estado === 'online'"
+                [class.offline]="tarotista.estado === 'offline'"
+                (click)="toggleEstado(tarotista)">
+                {{ tarotista.estado === 'online' ? '🟢 Online' : '🔴 Offline' }}
+              </span>
+            </td>
+            
+            <td class="precio-cell">
+              <strong>{{ formatCurrency(tarotista.precio) }}</strong>
+            </td>
+            
+            <td class="calificacion-cell">
+              <div class="rating-display">
+                <span class="stars">{{ getStars(tarotista.calificacion) }}</span>
+                <small>({{ tarotista.cantidad_calificaciones }})</small>
+              </div>
+            </td>
+            
+            <td class="consultas-cell">
+              <span class="consultas-count">{{ tarotista.cantidad_consultas }}</span>
+            </td>
+            
+            <td class="acciones-cell">
+              <div class="acciones-grupo">
+                <button 
+                  class="btn-accion edit" 
+                  (click)="openEditModal(tarotista)"
+                  title="Editar">
+                  ✏️
+                </button>
+                
+                <button 
+                  class="btn-accion rate" 
+                  (click)="openRatingModal(tarotista)"
+                  title="Calificar">
+                  ⭐
+                </button>
+                
+                <button 
+                  class="btn-accion image" 
+                  (click)="openImageModal(tarotista)"
+                  title="Gestionar Imagen">
+                  📷
+                </button>
+                
+                <button 
+                  class="btn-accion delete" 
+                  (click)="openDeleteModal(tarotista)"
+                  title="Eliminar">
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 🔥 PAGINACIÓN -->
+    <div class="pagination">
+      <button 
+        class="btn-page" 
+        [disabled]="paginaActual === 1"
+        (click)="paginaAnterior()">
+        ⬅️ Anterior
+      </button>
+      
+      <span class="page-numbers">
+        <button 
+          *ngFor="let page of [].constructor(totalPaginas); let i = index"
+          class="btn-page-number"
+          [class.active]="i + 1 === paginaActual"
+          (click)="irAPagina(i + 1)">
+          {{ i + 1 }}
+        </button>
+      </span>
+      
+      <button 
+        class="btn-page" 
+        [disabled]="paginaActual === totalPaginas"
+        (click)="paginaSiguiente()">
+        Siguiente ➡️
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- 🔥 ===============================
+     🔥 MODALES
+     🔥 =============================== -->
+
+<!-- MODAL CREAR/EDITAR -->
+<div class="modal-overlay" *ngIf="showCreateModal || showEditModal" (click)="closeModals()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ showCreateModal ? '➕ Nuevo Tarotista' : '✏️ Editar Tarotista' }}</h3>
+      <button class="modal-close" (click)="closeModals()">✕</button>
+    </div>
+    
+    <form [formGroup]="tarotistaForm" class="modal-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>👤 Nombre *</label>
+          <input 
+            type="text" 
+            formControlName="nombre"
+            [class.error]="esInvalido('nombre')"
+            placeholder="Nombre del tarotista">
+          <small class="error-text" *ngIf="esInvalido('nombre')">
+            {{ obtenerError('nombre') }}
+          </small>
+        </div>
+        
+ 
+        
+        <div class="form-group">
+          <label>📧 Email</label>
+          <input 
+            type="email" 
+            formControlName="email"
+            [class.error]="esInvalido('email')"
+            placeholder="correo@ejemplo.com">
+          <small class="error-text" *ngIf="esInvalido('email')">
+            {{ obtenerError('email') }}
+          </small>
+        </div>
+        
+        <div class="form-group">
+          <label>📱 Teléfono</label>
+          <input 
+            type="text" 
+            formControlName="phoneNumberMaestro"
+            placeholder="+57 300 123 4567">
+        </div>
+        
+        <div class="form-group">
+          <label>🎂 Edad</label>
+          <input 
+            type="number" 
+            formControlName="edad"
+            [class.error]="esInvalido('edad')"
+            min="18" max="100"
+            placeholder="25">
+          <small class="error-text" *ngIf="esInvalido('edad')">
+            {{ obtenerError('edad') }}
+          </small>
+        </div>
+        
+        <div class="form-group">
+          <label>📅 Experiencia (años)</label>
+          <input 
+            type="number" 
+            formControlName="experiencia"
+            min="0"
+            placeholder="5">
+        </div>
+        
+        <div class="form-group">
+          <label>💰 Precio por Consulta *</label>
+          <input 
+            type="number" 
+            formControlName="precio"
+            [class.error]="esInvalido('precio')"
+            min="0.01" step="0.01"
+            placeholder="50000">
+          <small class="error-text" *ngIf="esInvalido('precio')">
+            {{ obtenerError('precio') }}
+          </small>
+        </div>
+        
+        <div class="form-group">
+          <label>🔘 Estado</label>
+          <select formControlName="estado">
+            <option value="offline">🔴 Offline</option>
+            <option value="online">🟢 Online</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>🌍 País</label>
+          <input 
+            type="text" 
+            formControlName="pais"
+            placeholder="Colombia">
+        </div>
+        
+        <div class="form-group">
+          <label>🏙️ Ciudad</label>
+          <input 
+            type="text" 
+            formControlName="ciudad"
+            placeholder="Bogotá">
+        </div>
+        
+        <div class="form-group full-width">
+          <label>🔮 Especialidades</label>
+          <input 
+            type="text" 
+            formControlName="especialidades"
+            placeholder="Tarot, Cartas Españolas, Numerología">
+        </div>
+        
+        <div class="form-group full-width">
+          <label>📝 Descripción</label>
+          <textarea 
+            formControlName="descripcion"
+            rows="3"
+            placeholder="Descripción del tarotista..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>⏰ Disponibilidad</label>
+          <input 
+            type="text" 
+            formControlName="disponibilidad"
+            placeholder="Lunes a Viernes 9am-6pm">
+        </div>
+        
+        <div class="form-group">
+          <label>🗣️ Idiomas</label>
+          <input 
+            type="text" 
+            formControlName="idiomas"
+            placeholder="Español, Inglés">
+        </div>
+      </div>
+    </form>
+    
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeModals()">❌ Cancelar</button>
+      <button 
+        class="btn-primary" 
+        [disabled]="isLoading"
+        (click)="showCreateModal ? createTarotista() : updateTarotista()">
+        {{ isLoading ? '⏳ Guardando...' : (showCreateModal ? '✅ Crear' : '💾 Actualizar') }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ELIMINAR -->
+<div class="modal-overlay" *ngIf="showDeleteModal" (click)="closeModals()">
+  <div class="modal modal-small" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>🗑️ Eliminar Tarotista</h3>
+      <button class="modal-close" (click)="closeModals()">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <p>¿Estás seguro de que deseas eliminar a:</p>
+      <strong>{{ selectedTarotista?.nombre }} </strong>
+      <p><small>Esta acción no se puede deshacer.</small></p>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeModals()">❌ Cancelar</button>
+      <button 
+        class="btn-danger" 
+        [disabled]="isLoading"
+        (click)="deleteTarotista()">
+        {{ isLoading ? '⏳ Eliminando...' : '🗑️ Eliminar' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ESTADÍSTICAS -->
+<div class="modal-overlay" *ngIf="showStatsModal" (click)="closeModals()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>📊 Estadísticas Detalladas</h3>
+      <button class="modal-close" (click)="closeModals()">✕</button>
+    </div>
+    
+    <div class="modal-body stats-details">
+      <div class="stats-row">
+        <div class="stat-detail">
+          <h4>📊 Resumen General</h4>
+          <p>Total de tarotistas: {{ stats.total }}</p>
+          <p>Online: {{ stats.online }} ({{ stats.total > 0 ? ((stats.online / stats.total) * 100).toFixed(1) : 0 }}%)</p>
+          <p>Offline: {{ stats.offline }} ({{ stats.total > 0 ? ((stats.offline / stats.total) * 100).toFixed(1) : 0 }}%)</p>
+        </div>
+        
+        <div class="stat-detail">
+          <h4>⭐ Calificaciones</h4>
+          <p>Promedio general: {{ formatRating(stats.promedioCalificacion) }}</p>
+          <p>Total consultas: {{ stats.totalConsultas }}</p>
+          <p>Ingresos potenciales: {{ formatCurrency(stats.ingresosPotenciales) }}</p>
+          <p>Promedio por consulta: {{ stats.totalConsultas > 0 ? formatCurrency(stats.ingresosPotenciales / stats.totalConsultas) : formatCurrency(0) }}</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeModals()">❌ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL IMAGEN -->
+<div class="modal-overlay" *ngIf="showImageModal" (click)="closeModals()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>📷 Gestionar Imagen</h3>
+      <button class="modal-close" (click)="closeModals()">✕</button>
+    </div>
+    
+    <div class="modal-body image-management">
+      <div class="current-image" *ngIf="selectedTarotista">
+        <h4>Imagen Actual</h4>
+        <img [src]="obtenerUrlImagen(selectedTarotista)" [alt]="selectedTarotista.nombre || ''" class="preview-image">
+        <button 
+          class="btn-danger btn-small" 
+          (click)="eliminarImagen()"
+          *ngIf="selectedTarotista?.foto_perfil">
+          🗑️ Eliminar Imagen
+        </button>
+      </div>
+      
+      <div class="upload-section">
+        <h4>Subir Nueva Imagen</h4>
+        <input 
+          type="file" 
+          accept="image/*"
+          (change)="onArchivoSeleccionado($event)"
+          class="file-input">
+        
+        <div class="preview" *ngIf="previsualizacionImagen">
+          <img [src]="previsualizacionImagen" alt="Preview" class="preview-image">
+        </div>
+        
+        <button 
+          class="btn-primary" 
+          [disabled]="!archivoSeleccionado || subiendo"
+          (click)="subirImagen()">
+          {{ subiendo ? '⏳ Subiendo...' : '📤 Subir Imagen' }}
+        </button>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeModals()">❌ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CALIFICACIÓN -->
+<div class="modal-overlay" *ngIf="showRatingModal" (click)="closeModals()">
+  <div class="modal modal-small" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>⭐ Calificar Tarotista</h3>
+      <button class="modal-close" (click)="closeModals()">✕</button>
+    </div>
+    
+    <div class="modal-body rating-section">
+      <h4>{{ selectedTarotista?.nombre }}</h4>
+      <p>Calificación actual: {{ formatRating(selectedTarotista?.calificacion || 0) }} ⭐</p>
+      
+      <div class="rating-input">
+        <p>Selecciona una calificación:</p>
+        <div class="stars-input">
+          <span 
+            *ngFor="let star of [1,2,3,4,5]"
+            class="star-input"
+            [class.active]="star <= calificacionTemporal"
+            (click)="setCalificacion(star)"
+            (mouseover)="calificacionTemporal = star">
+            ⭐
+          </span>
+        </div>
+        <p *ngIf="calificacionTemporal > 0">
+          Has seleccionado: {{ calificacionTemporal }} estrella{{ calificacionTemporal !== 1 ? 's' : '' }}
+        </p>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeModals()">❌ Cancelar</button>
+      <button 
+        class="btn-primary" 
+        [disabled]="calificacionTemporal === 0"
+        (click)="calificarTarotista(calificacionTemporal)">
+        ⭐ Calificar
+      </button>
+    </div>
+  </div>
+</div>
